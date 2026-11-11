@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIXPT Pipeline Dashboard</title>
+  <style>
+    :root { --bg:#0f1117; --panel:#171a23; --border:#262b3a; --text:#e8eaf0;
+            --muted:#8b93a7; --accent:#7c5cff; --green:#34d399; --red:#f87171; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+           background:var(--bg); color:var(--text); }
+    header { display:flex; align-items:center; gap:14px; padding:16px 28px;
+             border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:5; }
+    header h1 { font-size:18px; margin:0; }
+    .status { margin-left:auto; font-size:13px; color:var(--muted); }
+    .dot { display:inline-block; width:9px; height:9px; border-radius:50%;
+           background:var(--green); margin-right:6px; }
+    nav { display:flex; gap:6px; padding:14px 28px 0; }
+    nav button { background:transparent; border:1px solid transparent; color:var(--muted);
+                 padding:9px 16px; border-radius:9px 9px 0 0; font-size:14px; cursor:pointer; }
+    nav button.active { color:var(--text); background:var(--panel); border-color:var(--border); border-bottom-color:var(--panel); }
+    main { max-width:1200px; margin:0 auto; padding:20px 28px 60px; }
+    .tab { display:none; } .tab.active { display:block; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+    .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:0 0 16px; }
+    .row { display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:9px; padding:10px 16px; font-size:14px; cursor:pointer; }
+    button.secondary { background:#2a2f3f; }
+    button.ghost { background:transparent; border:1px solid var(--border); color:var(--muted); }
+    button:disabled { opacity:0.45; cursor:not-allowed; }
+    input[type=text] { flex:1; min-width:200px; background:var(--bg); border:1px solid var(--border);
+             border-radius:9px; color:var(--text); padding:10px 12px; font-size:14px; }
+    input[type=number] { width:90px; background:var(--bg); border:1px solid var(--border);
+             border-radius:9px; color:var(--text); padding:10px 12px; font-size:14px; }
+    select { background:var(--bg); border:1px solid var(--border); border-radius:9px;
+             color:var(--text); padding:10px 12px; font-size:14px; }
+    label.field { display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--muted); }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:12px;
+          font-size:12px; overflow:auto; max-height:320px; white-space:pre-wrap; word-break:break-word; }
+    .log { font-size:12px; color:var(--muted); white-space:pre-wrap; background:var(--bg);
+           border:1px solid var(--border); border-radius:9px; padding:12px; min-height:80px;
+           max-height:260px; overflow:auto; font-family:ui-monospace,Menlo,monospace; }
+    .log .ok { color:var(--green); } .log .err { color:var(--red); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; }
+    .card { background:var(--bg); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .card img { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; background:#000; }
+    .card video { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; background:#000; }
+    .card .meta { padding:10px 12px; font-size:12px; }
+    .card .meta .name { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .card .meta .sub { color:var(--muted); margin-top:3px; }
+    .badge { display:inline-block; font-size:10px; padding:2px 8px; border-radius:99px;
+             border:1px solid var(--border); color:var(--muted); margin-top:6px; margin-right:4px; }
+    .badge.yes { color:var(--green); border-color:var(--green); }
+    .drop { border:2px dashed var(--border); border-radius:14px; padding:34px; text-align:center;
+            color:var(--muted); cursor:pointer; transition:0.2s; }
+    .drop.dragover { border-color:var(--accent); color:var(--text); }
+    .toggle { display:flex; align-items:center; gap:12px; }
+    .switch { position:relative; width:46px; height:26px; }
+    .switch input { opacity:0; width:0; height:0; }
+    .slider { position:absolute; inset:0; border-radius:26px; background:#333a4c; transition:0.2s; cursor:pointer; }
+    .slider:before { content:""; position:absolute; width:20px; height:20px; left:3px; top:3px;
+                     border-radius:50%; background:#fff; transition:0.2s; }
+    input:checked + .slider { background:var(--accent); }
+    input:checked + .slider:before { transform:translateX(20px); }
+    .muted { color:var(--muted); font-size:12px; }
+    .outcard .actions { display:flex; gap:8px; padding:10px 12px; border-top:1px solid var(--border); flex-wrap:wrap; }
+    .outcard .actions button { padding:6px 10px; font-size:12px; }
+    .outcard .copy { font-size:11px; color:var(--muted); padding:8px 12px; border-top:1px solid var(--border);
+                     max-height:90px; overflow:auto; }
+    .jobbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .pill { font-size:12px; padding:4px 10px; border-radius:99px; border:1px solid var(--border); color:var(--muted); }
+    .pill.running { color:var(--amber); border-color:var(--amber); }
+    .pill.done { color:var(--green); border-color:var(--green); }
+    .pill.error { color:var(--red); border-color:var(--red); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎬 AIXPT Pipeline Dashboard</h1>
+    <span class="status"><span class="dot" id="healthdot"></span><span id="healthtxt">connecting…</span></span>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="library" class="active">Library</button>
+    <button data-tab="sticker">Sticker</button>
+    <button data-tab="scraped">Scraped</button>
+    <button data-tab="sounds">Sounds</button>
+    <button data-tab="outputs">Outputs</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- ============================ LIBRARY ============================ -->
+    <section class="tab active" id="tab-library">
+      <div class="panel">
+        <h2>Upload raw footage</h2>
+        <div class="drop" id="drop">
+          <div style="font-size:26px">📤</div>
+          <div style="margin-top:8px"><b>Drop videos here</b> or click to browse (mp4 / mov)</div>
+          <div class="muted" style="margin-top:6px">They land in <code>data/raw/</code> and get a thumbnail automatically</div>
+          <input type="file" id="file-input" accept="video/*" multiple style="display:none" />
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Raw library <button class="ghost" id="refresh-raw" style="float:right">↻ refresh</button></h2>
+        <div class="grid" id="raw-grid"><div class="muted">loading…</div></div>
+      </div>
+      <div class="panel">
+        <h2>Jobs</h2>
+        <div id="jobs-list"><div class="muted">none yet</div></div>
+      </div>
+    </section>
+
+    <!-- ============================ STICKER ============================ -->
+    <section class="tab" id="tab-sticker">
+      <div class="panel">
+        <h2>Sticker pipeline — own footage</h2>
+        <div class="row">
+          <label class="field" style="flex:2">Clip (path in data/raw/ — blank = first found)
+            <input type="text" id="sticker-clip" placeholder="e.g. data/raw/volvo_door.mp4" /></label>
+          <label class="field">Length (s)<input type="number" id="sticker-length" value="10" /></label>
+          <label class="field">Sticker by (s)<input type="number" id="sticker-visible" value="3" /></label>
+          <label class="field">Variants<input type="number" id="sticker-variants" value="3" /></label>
+        </div>
+        <div class="row">
+          <label class="field">Text style
+            <select id="sticker-text-style">
+              <option value="capcut-classic">CapCut classic</option>
+              <option value="meme-lowercase">Meme lowercase</option>
+              <option value="plate">Text box</option>
+            </select></label>
+          <label class="field">Anchor
+            <select id="sticker-text-anchor">
+              <option value="top">top</option>
+              <option value="center">center</option>
+              <option value="bottom">bottom</option>
+            </select></label>
+          <label class="field">Y (% of height)<input type="number" id="sticker-text-y" value="22" min="4" max="92" /></label>
+          <label class="field">Size (px)<input type="number" id="sticker-text-size" value="132" min="40" max="220" /></label>
+        </div>
+        <div class="muted" style="margin-bottom:12px">
+          CapCut classic = uppercase, outlined, 2–3 lines, one accent word. Kept out of the
+          bottom fifth so TikTok's own caption and music UI can't cover it.
+        </div>
+        <div class="row">
+          <button id="run-sticker">▶ Run sticker pipeline</button>
+          <button class="secondary" id="run-sticker-dry">Dry run</button>
+          <a class="pill" href="http://localhost:3001" target="_blank">🎞 Open Remotion Studio</a>
+        </div>
+        <div id="sticker-log" class="log">(job log appears here)</div>
+      </div>
+    </section>
+
+    <!-- ============================ SCRAPED ============================ -->
+    <section class="tab" id="tab-scraped">
+      <div class="panel">
+        <h2>Scraped pipeline — no own footage</h2>
+        <div class="row">
+          <input type="text" id="scraped-profiles" placeholder="Handles or profile URLs, comma-separated — e.g. eternalsoulshaven (overrides .env)" />
+        </div>
+        <div class="row">
+          <button id="run-scraped">▶ Run scraped pipeline</button>
+          <button class="secondary" id="run-scraped-dry">Dry run</button>
+        </div>
+        <div id="scraped-log" class="log">(job log appears here)</div>
+      </div>
+      <div class="panel">
+        <h2>TRIBE v2 scoring <span class="pill" id="tribev2-pill">loading</span></h2>
+        <div class="row toggle">
+          <label class="switch"><input type="checkbox" id="tribev2-enabled" /><span class="slider"></span></label>
+          <span id="tribev2-label">disabled</span>
+        </div>
+        <div class="muted" id="tribev2-detail"></div>
+      </div>
+    </section>
+
+    <!-- ============================ SOUNDS ============================ -->
+    <section class="tab" id="tab-sounds">
+      <div class="panel">
+        <h2>Your audio library (auto BPM)</h2>
+        <div class="row">
+          <input type="file" id="sound-file" accept="audio/*" style="display:none" />
+          <button id="upload-sound">📁 Upload track</button>
+          <span class="muted">mp3 / wav / m4a → data/audio/library/</span>
+        </div>
+        <div class="grid" id="sound-grid"><div class="muted">loading…</div></div>
+      </div>
+      <div class="panel">
+        <h2>Pull a TikTok sound (exact trending track)</h2>
+        <div class="row">
+          <input type="text" id="sound-url" placeholder="https://www.tiktok.com/music/… (sound page URL)" />
+          <label class="field">Product
+            <select id="sound-product" style="background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:10px">
+              <option value="sticker">sticker</option>
+              <option value="scraped">scraped</option>
+            </select>
+          </label>
+          <button id="pull-sound">⬇ Pull sound</button>
+        </div>
+        <div id="sound-log" class="log">(pull job log)</div>
+      </div>
+      <div class="panel">
+        <h2>Saved sounds per product</h2>
+        <pre id="saved-sounds">(none)</pre>
+      </div>
+    </section>
+
+    <!-- ============================ OUTPUTS ============================ -->
+    <section class="tab" id="tab-outputs">
+      <div class="panel">
+        <h2>Ready-to-post <button class="ghost" id="refresh-outputs" style="float:right">↻ refresh</button></h2>
+        <div id="outputs-grid"><div class="muted">loading…</div></div>
+      </div>
+    </section>
+
+    <!-- ============================ SETTINGS ============================ -->
+    <section class="tab" id="tab-settings">
+      <div class="panel">
+        <h2>Settings (redacted) <button class="ghost" id="refresh-settings" style="float:right">↻ refresh</button></h2>
+        <pre id="settings-pre">(loading…)</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+      ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+    async function api(path, opts = {}) {
+      const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+      return r.json();
+    }
+
+    // ---------------- tabs
+    document.querySelectorAll("#tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tabs button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "outputs") loadOutputs();
+        if (btn.dataset.tab === "sounds") loadSounds();
+        if (btn.dataset.tab === "settings") loadSettings();
+        if (btn.dataset.tab === "library") { loadRaw(); loadJobs(); }
+      });
+    });
+
+    // ---------------- health + settings
+    async function loadHealth() {
+      try {
+        const h = await api("/api/health");
+        $("healthtxt").textContent = "connected · " + h.jobs_running + " job(s) running";
+        $("healthdot").style.background = "var(--green)";
+      } catch {
+        $("healthtxt").textContent = "offline";
+        $("healthdot").style.background = "var(--red)";
+      }
+    }
+    async function loadSettings() {
+      const s = await api("/api/settings");
+      $("settings-pre").textContent = JSON.stringify(s, null, 2);
+      $("tribev2-enabled").checked = s.tribev2_enabled;
+      $("tribev2-label").textContent = s.tribev2_enabled ? "enabled" : "disabled";
+      $("tribev2-pill").textContent = s.tribev2_mode + (s.tribev2_enabled ? " · on" : " · off");
+      $("tribev2-detail").textContent = `Mode: ${s.tribev2_mode} · URL: ${s.tribev2_url} · model: ${s.gemini_model} · keep-top-k: ${s.keep_top_k}`;
+      $("sticker-length").value = s.video_length;
+      $("sticker-visible").value = s.sticker_visible_by;
+      $("sticker-variants").value = s.variants_per_clip;
+      $("sticker-text-style").value = s.text_style || "capcut-classic";
+      $("sticker-text-anchor").value = s.text_anchor || "top";
+      $("sticker-text-y").value = s.text_y_pct ?? 22;
+      $("sticker-text-size").value = s.text_size_px ?? 132;
+    }
+
+    // Mirrors renderer/src/textStyles.ts PRESETS for the form defaults only;
+    // the renderer still resolves the final look.
+    const TEXT_PRESET_FORM = {
+      "capcut-classic": { y: 22, size: 132 },
+      "meme-lowercase": { y: 22, size: 118 },
+      "plate": { y: 22, size: 96 },
+    };
+    $("sticker-text-style").addEventListener("change", () => {
+      const preset = TEXT_PRESET_FORM[$("sticker-text-style").value];
+      if (preset) { $("sticker-text-y").value = preset.y; $("sticker-text-size").value = preset.size; }
+    });
+
+    function textSpec() {
+      return {
+        style: $("sticker-text-style").value,
+        anchor: $("sticker-text-anchor").value,
+        y_pct: Number($("sticker-text-y").value),
+        size_px: Number($("sticker-text-size").value),
+      };
+    }
+    $("tribev2-enabled").addEventListener("change", async (e) => {
+      await api("/api/settings/tribev2", { method: "POST", body: JSON.stringify({ enabled: e.target.checked }) });
+      loadSettings();
+    });
+
+    // ---------------- upload
+    const drop = $("drop");
+    ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("dragover"); }));
+    drop.addEventListener("click", () => $("file-input").click());
+    $("file-input").addEventListener("change", () => uploadFiles($("file-input").files));
+    drop.addEventListener("drop", (e) => uploadFiles(e.dataTransfer.files));
+
+    async function uploadFiles(files) {
+      for (const f of files) {
+        const fd = new FormData();
+        fd.append("video", f);
+        try {
+          const res = await fetch("/api/upload", { method: "POST", body: fd });
+          const j = await res.json();
+          if (!res.ok) throw new Error(j.detail || "upload failed");
+        } catch (err) {
+          alert("upload " + f.name + " failed: " + err.message);
+        }
+      }
+      loadRaw();
+    }
+
+    // ---------------- raw library
+    async function loadRaw() {
+      const data = await api("/api/raw");
+      const grid = $("raw-grid");
+      if (!data.clips.length) { grid.innerHTML = '<div class="muted">no clips yet — drop some footage above</div>'; return; }
+      grid.innerHTML = data.clips.map((c) => `
+        <div class="card">
+          <img src="${c.thumbnail}" onerror="this.style.visibility='hidden'" />
+          <div class="meta">
+            <div class="name">${esc(c.name)}</div>
+            <div class="sub">${c.size_mb} MB</div>
+            <span class="badge ${c.has_moments ? "yes" : ""}">moments ${c.has_moments ? "✓" : ""}</span>
+            <span class="badge ${c.has_manifest ? "yes" : ""}">manifest ${c.has_manifest ? "✓" : ""}</span>
+          </div>
+        </div>`).join("");
+    }
+
+    // ---------------- jobs + live logs
+    async function loadJobs() {
+      const data = await api("/api/jobs");
+      $("jobs-list").innerHTML = data.jobs.length
+        ? data.jobs.map((j) => `
+            <div class="jobbar" style="margin-bottom:8px">
+              <span class="pill ${j.status}">${j.status}</span>
+              <span>${j.product}</span>
+              <span class="muted">${j.id} · ${new Date(j.created * 1000).toLocaleTimeString()}</span>
+              ${j.error ? `<span style="color:var(--red)">${esc(j.error)}</span>` : ""}
+              <button class="ghost" onclick="replayJob('${j.id}')">view log</button>
+            </div>`).join("")
+        : '<div class="muted">none yet</div>';
+    }
+
+    function liveLog(wsUrl, el, done) {
+      let ws;
+      try { ws = new WebSocket(wsUrl); } catch { return; }
+      const write = (lines, cls) => {
+        el.innerHTML += lines.map((l) => `<div class="${cls}">${esc(l)}</div>`).join("");
+        el.scrollTop = el.scrollHeight;
+      };
+      ws.onmessage = (e) => {
+        const m = JSON.parse(e.data);
+        if (m.log) write(m.log, m.status === "error" ? "err" : m.status === "done" ? "ok" : "");
+        if (m.status !== "running") { ws.close(); done && done(m); }
+      };
+      ws.onerror = () => { write(["⚠ websocket error"], "err"); };
+      return ws;
+    }
+
+    function runPipeline(buttonId, endpoint, logId, params) {
+      $(buttonId).disabled = true;
+      const el = $(logId);
+      el.innerHTML = "starting…";
+      return api(endpoint, { method: "POST", body: JSON.stringify(params) })
+        .then((res) => {
+          el.innerHTML = "";
+          liveLog(`ws://${location.host}/ws/jobs/${res.job_id}`, el, (m) => {
+            if (m.status === "done") loadOutputs();
+            $(buttonId).disabled = false;
+          });
+        })
+        .catch((err) => { el.innerHTML = `<div class="err">${esc(err.message)}</div>`; $(buttonId).disabled = false; });
+    }
+
+    $("run-sticker").addEventListener("click", () => runPipeline(
+      "run-sticker", "/api/run/sticker", "sticker-log",
+      { clip: $("sticker-clip").value || null, dry: false, text: textSpec() }));
+    $("run-sticker-dry").addEventListener("click", () => runPipeline(
+      "run-sticker-dry", "/api/run/sticker", "sticker-log",
+      { clip: $("sticker-clip").value || null, dry: true, text: textSpec() }));
+    $("run-scraped").addEventListener("click", () => runPipeline(
+      "run-scraped", "/api/run/scraped", "scraped-log",
+      { profiles: $("scraped-profiles").value ? $("scraped-profiles").value.split(",").map(s => s.trim()) : null, dry: false }));
+    $("run-scraped-dry").addEventListener("click", () => runPipeline(
+      "run-scraped-dry", "/api/run/scraped", "scraped-log",
+      { profiles: $("scraped-profiles").value ? $("scraped-profiles").value.split(",").map(s => s.trim()) : null, dry: true }));
+
+    window.replayJob = (id) => {
+      const el = document.createElement("div");
+      el.style.cssText = "position:fixed;right:20px;bottom:20px;width:420px;max-height:300px;z-index:50;background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:auto;padding:12px";
+      el.innerHTML = '<div style="display:flex;justify-content:space-between"><b>Job log</b><button class="ghost" onclick="this.parentElement.parentElement.remove()">✕</button></div><div class="log" style="margin-top:8px"></div>';
+      document.body.appendChild(el);
+      const logEl = el.querySelector(".log");
+      fetch(`/api/jobs`).then(r => r.json()).then(d => {
+        const job = d.jobs.find(j => j.id === id);
+        if (job) logEl.innerHTML = job.log_tail.map(l => esc(l)).join("<br>");
+      });
+    };
+
+    // ---------------- sounds
+    async function loadSounds() {
+      const s = await api("/api/sounds");
+      $("sound-grid").innerHTML = s.library.length
+        ? s.library.map((f) => `
+            <div class="card">
+              <div class="meta">
+                <div class="name">🎵 ${esc(f.name)}</div>
+                <div class="sub">${f.size_mb} MB ${f.bpm ? "· " + f.bpm + " BPM" : ""}</div>
+              </div>
+            </div>`).join("")
+        : '<div class="muted">no tracks yet — upload or pull one below</div>';
+      $("saved-sounds").textContent = JSON.stringify(s.saved, null, 2);
+    }
+    $("upload-sound").addEventListener("click", () => $("sound-file").click());
+    $("sound-file").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const fd = new FormData();
+      fd.append("audio", f);
+      await fetch("/api/sounds/upload", { method: "POST", body: fd });
+      loadSounds();
+    });
+    $("pull-sound").addEventListener("click", () => {
+      const url = $("sound-url").value.trim();
+      if (!url) return alert("paste a TikTok sound URL first");
+      const el = $("sound-log");
+      el.innerHTML = "pulling…";
+      api("/api/sounds/tiktok", { method: "POST", body: JSON.stringify({ url, product: $("sound-product").value }) })
+        .then((res) => { el.innerHTML = ""; liveLog(`ws://${location.host}/ws/jobs/${res.job_id}`, el, () => loadSounds()); })
+        .catch((err) => { el.innerHTML = `<div class="err">${esc(err.message)}</div>`; });
+    });
+
+    // ---------------- outputs
+    async function loadOutputs() {
+      const data = await api("/api/outputs");
+      const grid = $("outputs-grid");
+      const products = Object.keys(data.products);
+      if (!products.length) { grid.innerHTML = '<div class="muted">nothing rendered yet — run a pipeline first</div>'; return; }
+      grid.innerHTML = products.map((p) => {
+        const prod = data.products[p];
+        const videos = prod.videos.map((v) => `
+          <div class="card outcard">
+            <video src="${v.url}" controls preload="metadata"></video>
+            <div class="actions">
+              <button class="secondary" onclick="markPosted('${p}','${v.name}')">✓ posted</button>
+            </div>
+            ${prod.manifest ? "" : ""}
+          </div>`).join("");
+        return `<div style="margin-bottom:24px"><h2 style="font-size:13px;text-transform:uppercase;color:var(--muted)">${p} (${prod.videos.length})</h2>
+          <div class="grid">${videos || '<div class="muted">none</div>'}</div></div>`;
+      }).join("");
+    }
+    window.markPosted = async (product, name) => {
+      await api("/api/outputs/posted", { method: "POST", body: JSON.stringify({ product, name }) });
+      loadOutputs();
+    };
+
+    // ---------------- init
+    $("refresh-raw").addEventListener("click", loadRaw);
+    $("refresh-outputs").addEventListener("click", loadOutputs);
+    $("refresh-settings").addEventListener("click", loadSettings);
+    loadHealth();
+    loadSettings();
+    loadRaw();
+    loadJobs();
+    loadOutputs();
+    loadSounds();
+    setInterval(loadHealth, 5000);
+  </script>
+</body>
+</html>

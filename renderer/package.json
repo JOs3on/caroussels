@@ -1,0 +1,20 @@
+{
+  "name": "aixpt-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio --port 3001",
+    "render:sticker": "remotion render StickerVideo out",
+    "render:scraped": "remotion render ScrapedVideo out"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.520",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "^4.0.520"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "aixpt-pipeline",
+  "version": "0.2.0",
+  "private": true,
+  "description": "AIXPT content pipeline — dashboard, Remotion renderer, TRIBE v2 scorer",
+  "scripts": {
+    "setup": "npm run setup:python && npm run setup:renderer",
+    "setup:python": "python3 -m pip install -r pipeline/requirements.txt -r backend/requirements.txt && python3 -m playwright install chromium",
+    "setup:renderer": "npm --prefix renderer install",
+    "dev": "node scripts/dev.mjs",
+    "dashboard": "uvicorn main:app --app-dir backend --port 8788 --reload",
+    "studio": "npm --prefix renderer run dev",
+    "carousel": "python3 -m carousel.generate carousel/plans/quebec-classiques.json"
+  }
+}

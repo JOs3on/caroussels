@@ -1,0 +1,164 @@
+{
+  "slug": "classiques-quebecois-plus-equilibre",
+  "language": "fr-CA",
+  "format": "ranked-list",
+  "account_angle": "Recettes et habitudes alimentaires, Québec",
+  "caption": "5 classiques québécois, version plus équilibrée — sans rien supprimer.\n\nOn n'a pas besoin de dire adieu à la poutine, à la tourtière ou à la tarte au sucre. On peut ajouter ce qui manque : des légumes, des protéines, des fibres… et garder le plaisir.\n\nLa règle d'or : ajouter, pas enlever.\n\nC'est lequel ton classique préféré ? 1 à 5 👇\n\nCommente « RECETTES » et je t'envoie la liste détaillée des 5 ajustements en DM.\n\nEnregistre ce post pour ton prochain souper.\n\nPhotos : Andy Li, Antonydstevens, Alan Levine, Funknendai, Benoît Prieur, boklm (CC0) · Roland Tanglao (CC BY 2.0) · Brandon Moore (CC BY 4.0). Licences : creativecommons.org/licenses/by/2.0 · creativecommons.org/licenses/by/4.0. Images recadrées et texte superposé.",
+  "hashtags": [
+    "#recettesquebecoises",
+    "#cuisinequebecoise",
+    "#mangermieux",
+    "#habitudesalimentaires",
+    "#recettesfaciles",
+    "#poutine",
+    "#tourtiere",
+    "#souperquebecois",
+    "#montreal",
+    "#quebec"
+  ],
+  "first_comment": "Question rapide : tu es team poutine ou team tourtière ? 👀\n\n(Commente « RECETTES » si tu veux la liste détaillée des 5 ajustements.)",
+  "lead_magnet": "# Les 5 ajustements — classiques québécois, version plus équilibrée\n\nLa règle : ajouter, pas enlever. Aucun aliment n'est interdit.\n\n## 1. Poutine\n- Ajoute une source de protéines : poulet, œufs, fèves noires ou fromage cottage.\n- Garde la sauce au minimum et la portion raisonnable.\n- Idée : poutine « déjeuner » avec un œuf et une poignée d'épinards.\n\n## 2. Tourtière\n- Choisis une viande plus maigre (dinde, porc maigre, bœuf haché extra-maigre).\n- Ajoute des légumes dans la garniture : carottes, céleri, champignons, lentilles.\n- Garde la pâte, mais une part plus petite.\n\n## 3. Soupe aux pois\n- Double les légumes : carottes, céleri, poireaux, épinards.\n- Le jambon devient un assaisonnement, pas le centre du bol.\n- Ajoute une tranche de pain de blé entier pour les fibres.\n\n## 4. Bagel\n- Choisis un bagel de blé entier ou multicéréales.\n- Ajoute du saumon, un œuf ou du fromage frais pour les protéines.\n- Le beurre d'érable reste un extra, pas la base.\n\n## 5. Tarte au sucre\n- Une plus petite part, servie avec des fruits frais.\n- Ajoute des noix ou du yogourt nature pour équilibrer.\n- On ne supprime pas le dessert.\n\n---\n\nCe document est du contenu d'information générale, pas un avis médical ou nutritionnel personnalisé.",
+  "slides": [
+    {
+      "layout": "hook",
+      "image": {
+        "title": "File:La Classique Bacon - Les Poutineurs 2025-03-24.jpg",
+        "query": "poutine incategory:CC-Zero",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "kicker": "LES CLASSIQUES QUÉBÉCOIS",
+      "title": "5 classiques québécois… version plus équilibrée",
+      "subtitle": "Sans les supprimer.",
+      "footer": "Glisse pour la suite"
+    },
+    {
+      "layout": "statement",
+      "image": {
+        "title": "File:Marché Jean-Talon 05-11-2024.jpg",
+        "query": "marché Jean-Talon",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "kicker": "LA RÈGLE",
+      "title": "On peut aimer la poutine ET mieux manger.",
+      "body": "La règle d'or : ajouter, pas enlever. Plus de légumes, plus de protéines, plus de fibres. Le plaisir reste.",
+      "footer": "La règle d'or"
+    },
+    {
+      "layout": "item",
+      "image": {
+        "title": "File:Poutine from Windsor, ON.jpg",
+        "query": "poutine incategory:CC-Zero",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "number": "01",
+      "title": "Poutine",
+      "tag": "Plus de protéines",
+      "body": "Ajoute du poulet, des œufs ou des fèves. Garde la sauce au minimum et la portion raisonnable.",
+      "footer": "La règle : ajouter, pas enlever."
+    },
+    {
+      "layout": "item",
+      "image": {
+        "title": "File:Tourtiere whole pie.jpg",
+        "query": "tourtière",
+        "focus": [
+          0.5,
+          0.55
+        ]
+      },
+      "number": "02",
+      "title": "Tourtière",
+      "tag": "Plus de légumes",
+      "body": "Viande maigre + une garniture avec plus de légumes. La pâte reste, la portion aussi.",
+      "footer": "La règle : ajouter, pas enlever."
+    },
+    {
+      "layout": "item",
+      "image": {
+        "title": "File:Yum! Split Pea Soup and a Grandmother of a Story.jpg",
+        "query": "pea soup incategory:CC-Zero",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "number": "03",
+      "title": "Soupe aux pois",
+      "tag": "Plus de fibres",
+      "body": "Double les légumes. Le jambon devient un assaisonnement, pas le centre du bol.",
+      "footer": "La règle : ajouter, pas enlever."
+    },
+    {
+      "layout": "item",
+      "image": {
+        "title": "File:Montreal bagel with lox.jpg",
+        "query": "Montreal bagel",
+        "focus": [
+          0.5,
+          0.45
+        ]
+      },
+      "number": "04",
+      "title": "Bagel",
+      "tag": "Plus rassasiant",
+      "body": "Blé entier + saumon, œuf ou fromage frais. Le beurre d'érable reste un extra, pas la base.",
+      "footer": "La règle : ajouter, pas enlever."
+    },
+    {
+      "layout": "item",
+      "image": {
+        "title": "File:Tarte au sucre de Pérouges.JPG",
+        "query": "tarte au sucre incategory:CC-Zero",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "number": "05",
+      "title": "Tarte au sucre",
+      "tag": "Le plaisir reste",
+      "body": "Une plus petite part, servie avec des fruits. On ne supprime pas le dessert.",
+      "footer": "La règle : ajouter, pas enlever."
+    },
+    {
+      "layout": "recap",
+      "image": {
+        "title": "File:Atwater Market - Montreal - 2017-10 - 48.jpg",
+        "query": "Atwater Market incategory:CC-Zero",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "kicker": "LE RÉSUMÉ",
+      "title": "Ajoute. Ne supprime pas.",
+      "body": "Plus de fibres. Plus de protéines. Plus de légumes. Garde ce que tu aimes.",
+      "footer": "La règle d'or"
+    },
+    {
+      "layout": "cta",
+      "image": {
+        "title": "File:La Classique Bacon - Les Poutineurs 2025-03-24.jpg",
+        "query": "poutine incategory:CC-Zero",
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "kicker": "POUR LA SUITE",
+      "title": "Commente « RECETTES »",
+      "body": "Je t'envoie la liste détaillée des 5 ajustements en DM. Enregistre ce post pour ton prochain souper.",
+      "pill": "Je t'envoie ça en DM",
+      "footer": "Abonne-toi pour la suite"
+    }
+  ]
+}

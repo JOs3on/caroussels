@@ -1,0 +1,24 @@
+# Core
+python-dotenv>=1.0
+PyYAML>=6.0
+
+# Video / audio
+yt-dlp>=2025.1.1
+# Fallback TikTok scraper — yt-dlp's TikTok extractor periodically breaks
+# site-wide; TikTok-Api (uses your ms_token) is the reliable path.
+TikTokApi>=7.0.0
+playwright>=1.40
+httpx>=0.27
+ffmpeg-python>=0.2.0
+librosa>=0.10
+soundfile>=0.12
+
+# Scene detection + transcription (moment finding)
+scenedetect[opencv]>=0.6.4
+faster-whisper>=1.0
+
+# Gemini (Google AI SDK)
+google-genai>=1.0
+
+# Optional: remote VPS scorer client (requests)
+requests>=2.31

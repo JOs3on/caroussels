@@ -1,0 +1,42 @@
+# Env / secrets
+.env
+.env.local
+*.pem
+
+# Data (raw footage, outputs, audio)
+data/
+carousel/assets/cache/
+carousel/assets/candidates/
+*.mp4
+*.mov
+*.mkv
+!renderer/public/*.mp4
+
+# Local video drops / large archives (not part of the project)
+VIDS_DROP/
+drive-download-*.zip
+*.zip
+
+# Vendored third-party repos (re-pull via scripts/pull_vendor.sh)
+vendor/
+
+# Node
+node_modules/
+dist/
+renderer/out/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
