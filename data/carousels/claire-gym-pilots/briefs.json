@@ -1,0 +1,42 @@
+{
+  "non-negotiables": {
+    "title": "Première fois au gym",
+    "format": "Non-negotiables",
+    "series": "Première visite",
+    "accent": "#E4CC9D",
+    "style": "direct",
+    "portrait": "data/personas/claire/test-outputs/Claire_t_2.jpeg",
+    "support": "first-visit",
+    "caption": "Première fois au gym? Ton plan peut être super simple. Prépare ton sac, passe à l’accueil et demande qu’on te montre une machine. Le reste peut attendre la prochaine visite. Garde ce post pour le jour où tu y vas.\n\nClaire est un personnage fictif. Visuels de synthèse.",
+    "slides": [
+      ["cover", "Première fois au gym?", "5 repères pour savoir quoi faire en arrivant.", "Claire en tenue de sport devant le miroir de sa chambre."],
+      ["hook", "Quoi dire à l’accueil du gym?", "« Allô! C’est ma première fois ici. Peux-tu me montrer où commencer? »", "Porte vitrée à l’entrée d’un gym de quartier."],
+      ["body", "Prépare ton sac", "Prends de l’eau et des souliers propres. Vérifie si ton gym demande une serviette ou un cadenas.", "Sac de gym ouvert avec bouteille, serviette et cadenas."],
+      ["body", "Passe par l’accueil", "Dis que c’est ta première visite. Demande si quelqu’un peut te faire un petit tour.", "Comptoir d’accueil d’un gym, vu depuis l’entrée."],
+      ["body", "Repère les essentiels", "Trouve les casiers, l’eau et l’endroit où remettre le matériel.", "Rangée de casiers et station de remplissage d’eau."],
+      ["body", "Demande une démo", "Choisis une machine. Demande comment régler le siège et comment placer tes mains ou tes pieds.", "Siège et mécanisme de réglage d’une machine de musculation."],
+      ["body", "Note ton réglage", "Garde le nom de la machine et la position du siège dans tes notes pour la prochaine fois.", "Carnet et téléphone déposés sur un banc."],
+      ["close", "Ton plan de première visite", "Prépare ton sac, passe à l’accueil, repère les casiers et l’eau, demande une démo et note ton réglage.", "Récapitulatif des cinq étapes de la première visite."]
+    ]
+  },
+  "green-flags": {
+    "title": "Choisir un gym où tu te sens à l’aise",
+    "format": "Green flags",
+    "series": "Choisir son gym",
+    "accent": "#D4E6B9",
+    "style": "editorial",
+    "portrait": "data/personas/claire/references/Claire_ref_1.jpeg",
+    "support": "gym-green-flags",
+    "caption": "Tu visites un gym avant de t’inscrire? Va voir à l’heure où tu comptes t’entraîner. Pose une vraie question à l’accueil et regarde si tu peux t’imaginer y retourner. Envoie ça à la personne avec qui tu veux faire le tour.\n\nClaire est un personnage fictif. Visuels de synthèse.",
+    "slides": [
+      ["cover", "Tu magasines ton premier gym?", "5 bons signes à repérer pendant la visite.", "Claire prend un égoportrait dans le miroir d’un vestiaire de gym."],
+      ["hook", "À quoi ressemble un gym accueillant?", "Essaie de poser cette question pendant ta visite : « Si je débute, par quoi je peux commencer ici? »", "Salle d’entraînement lumineuse avec une allée dégagée entre les appareils."],
+      ["body", "On répond clairement", "À l’accueil, on t’explique ce qui est inclus et à qui poser tes questions une fois dans la salle.", "Deux chaises font face à un comptoir d’accueil."],
+      ["body", "Les réglages sont expliqués", "Les instructions sont faciles à repérer. Si tu bloques, quelqu’un peut te montrer où ajuster le siège.", "Plaque d’instructions et commandes sur une machine de gym."],
+      ["body", "Tu te repères vite", "Pendant le tour, regarde si tu retrouves facilement les casiers, l’eau et les zones d’entraînement.", "Allée dégagée entre un banc, une étagère de poids et un tapis roulant."],
+      ["body", "Tu vois un plan B", "Si la machine que tu voulais est prise, demande quel autre exercice tu pourrais faire.", "Banc libre près d’une station à câbles dans une zone calme du gym."],
+      ["body", "L’achalandage te convient", "Fais ton tour à l’heure où tu irais pour vrai. Regarde combien d’appareils sont libres et comment tu te sens dans la salle.", "Serviette et bouteille déposées sur un banc dans un vestiaire."],
+      ["close", "Est-ce que tu te vois revenir?", "Envoie ça à la personne avec qui tu veux visiter un gym.", "Question à se poser après avoir visité un gym."]
+    ]
+  }
+}

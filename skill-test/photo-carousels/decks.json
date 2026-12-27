@@ -1,0 +1,267 @@
+{
+  "soumissions": {
+    "title": "Relancer tes soumissions",
+    "series": "IA pratique pour PME",
+    "accent": "#f7d784",
+    "caption": "Une soumission envoyée vendredi, ça s’oublie vite quand le prochain chantier commence lundi. Voici trois outils sur GitHub pour repérer les soumissions qui attendent une réponse et te rappeler qui relancer.\n\nCommence avec un tableau et un rappel après trois jours. Enregistre le post pour le monter quand tu auras un moment.",
+    "alternate": [
+      "Couverture B",
+      "Tes soumissions restent sans réponse?",
+      "3 outils pour te rappeler qui relancer."
+    ],
+    "slides": [
+      [
+        "Couverture",
+        "3 outils pour relancer tes soumissions",
+        "Du plus technique au plus simple."
+      ],
+      [
+        "Deuxième hook",
+        "Soumission sans réponse après 3 jours?",
+        "Fais-toi envoyer un rappel avant ton prochain chantier. Voici trois outils pour le mettre en place."
+      ],
+      [
+        "Le tableau",
+        "Commence avec trois colonnes",
+        "Client · Date d’envoi · Statut. Mets « en attente » dès que tu envoies la soumission."
+      ],
+      [
+        "Nº 3 · Windmill",
+        "Si tu codes déjà en Python",
+        "Planifie un script qui lit ton tableau chaque matin et te signale les soumissions à relancer."
+      ],
+      [
+        "Nº 2 · n8n",
+        "Si tes réponses arrivent dans Gmail",
+        "Lis ton tableau, puis cherche le fil dans Gmail avant de déclencher le rappel."
+      ],
+      [
+        "Nº 1 · Activepieces",
+        "Le plus simple pour commencer",
+        "Programme une vérification quotidienne de ton Google Sheets. Si une soumission est en attente depuis trois jours, envoie-toi un courriel."
+      ],
+      [
+        "La règle",
+        "Le client t’a répondu?",
+        "Passe la soumission à « répondu ». Le rappel du lendemain doit ignorer cette ligne."
+      ],
+      [
+        "Le premier essai",
+        "Teste avec une soumission fictive",
+        "Mets sa date d’envoi à trois jours plus tôt. Vérifie que le rappel arrive, puis passe-la à « répondu » et relance le test."
+      ],
+      [
+        "À enregistrer",
+        "Enregistre ça avant ta prochaine soumission.",
+        ""
+      ]
+    ],
+    "shots": [
+      "Vue large du bureau après le chantier, avec une soumission papier et le portable.",
+      "Gros plan sur la soumission sous le ruban à mesurer, comme un dossier encore ouvert.",
+      "Main qui ouvre un tableau de suivi sur le portable. Si le tableau doit être lisible, utiliser une vraie capture.",
+      "Gros plan sur le clavier. Ajouter une vraie capture de script si elle doit être lisible.",
+      "Vue par-dessus l’épaule du même bureau, avec une vraie capture Gmail anonymisée si l’interface est visible.",
+      "Portable vu de trois quarts avec une vraie capture du flux Activepieces, si disponible.",
+      "Main qui coche une ligne sur un bloc-notes, avec le même éclairage.",
+      "Même bureau, tasse déplacée, téléphone posé près d’une soumission de test.",
+      "Reprendre la vue du bureau en laissant de la place pour la phrase de clôture."
+    ]
+  },
+  "cuisine": {
+    "title": "Trois soupers avec du poulet rôti",
+    "series": "Soupers pour deux",
+    "accent": "#fbd6a0",
+    "caption": "Il reste du poulet rôti et vous êtes deux à souper? Voici trois façons de le passer, selon ce que t’as déjà au frigo. Mon choix, c’est la soupe poulet et haricots blancs.\n\nCommente POULET et je t’envoie la recette complète pour deux.",
+    "slides": [
+      [
+        "Couverture",
+        "Il reste du poulet rôti?",
+        "3 idées de souper pour deux."
+      ],
+      [
+        "Deuxième hook",
+        "Un reste de poulet fait deux bols de soupe.",
+        "Ajoute des haricots blancs et une carotte. Je te montre comment en faire un souper pour deux."
+      ],
+      [
+        "Le point de départ",
+        "Effiloche le poulet avant de choisir.",
+        "Mets le poulet dans un bol. Regarde ce que tu as déjà pour choisir le souper."
+      ],
+      [
+        "Nº 3",
+        "Quesadillas au poulet",
+        "Garnis des tortillas de poulet, poivron et cheddar. Fais dorer à la poêle et sers avec de la salsa."
+      ],
+      [
+        "Nº 2",
+        "Pâté au poulet express",
+        "Mélange le poulet et des légumes surgelés dans une sauce crémeuse. Couvre de pâte feuilletée et fais dorer au four."
+      ],
+      [
+        "Nº 1",
+        "Soupe poulet et haricots blancs",
+        "Fais mijoter une carotte dans du bouillon. Ajoute les haricots rincés, le poulet et une poignée d’épinards."
+      ],
+      [
+        "Le détail",
+        "Le citron va à la fin.",
+        "Ajoute un filet de jus de citron hors du feu pour réveiller le bouillon."
+      ],
+      [
+        "Pour deux bols",
+        "Une tasse de poulet cuit suffit.",
+        "Les haricots et les légumes complètent la soupe. Pas besoin de repartir avec un poulet entier."
+      ],
+      [
+        "Recette en DM",
+        "Tu veux la recette complète de la soupe?",
+        "Commente POULET et je t’envoie les quantités et les étapes en message privé."
+      ]
+    ],
+    "shots": [
+      "Vue de table avec la soupe-repas terminée, dans la lumière de fenêtre.",
+      "Gros plan sur deux bols, avec des haricots blancs et des carottes visibles.",
+      "Mains qui effilochent le poulet sur une planche dans la même cuisine.",
+      "Quesadilla coupée en pointes à côté d’un petit bol de salsa.",
+      "Dessus du pâté doré dans un plat, avec une portion soulevée.",
+      "On verse la soupe aux haricots dans le bol de la couverture.",
+      "Main qui presse un quartier de citron au-dessus du bol.",
+      "Une tasse à mesurer de poulet effiloché à côté des ingrédients.",
+      "Reprendre le bol fini avec un espace clair pour le mot POULET."
+    ]
+  },
+  "cuisine-regles": {
+    "title": "Une soupe-repas avec le poulet d’hier",
+    "series": "Soupers pour deux · Non négociables",
+    "image_pending": "cuisine-regles.jpeg",
+    "preview_image": "cuisine.jpeg",
+    "accent": "#fbd6a0",
+    "caption": "Six petits gestes pour faire une soupe poulet et haricots blancs à partir de restes. Le dernier se fait hors du feu.\n\nCommente POULET et je t’envoie les quantités et les étapes pour deux bols.",
+    "slides": [
+      [
+        "Couverture",
+        "Ma soupe au poulet, en 6 gestes",
+        "Avec un reste de poulet rôti. Pour deux."
+      ],
+      [
+        "Deuxième accroche",
+        "Ton reste de poulet mérite mieux.",
+        "Fais-en une soupe aux haricots blancs. Le truc pour un bouillon qui goûte quelque chose? Un filet de citron à la fin."
+      ],
+      [
+        "Les légumes",
+        "Coupe la carotte en petits dés.",
+        "Des morceaux de taille semblable cuisent ensemble. Fais-les revenir avec l’oignon."
+      ],
+      [
+        "Le bouillon",
+        "Laisse la carotte devenir tendre.",
+        "Ajoute le bouillon et laisse mijoter. Pique un dé de carotte avec une fourchette avant de passer à la suite."
+      ],
+      [
+        "Les haricots",
+        "Rince les haricots blancs.",
+        "Égoutte-les dans une passoire avant de les ajouter au bouillon."
+      ],
+      [
+        "Le poulet",
+        "Ajoute le poulet déjà cuit vers la fin.",
+        "Effiloche-le, ajoute-le avec les haricots et ramène la soupe à frémissement."
+      ],
+      [
+        "Les épinards",
+        "Mets les épinards en dernier.",
+        "Brasse juste assez pour qu’ils tombent dans le bouillon chaud."
+      ],
+      [
+        "Le citron",
+        "Termine avec un filet de citron.",
+        "Retire la casserole du feu, ajoute le jus, puis goûte le bouillon."
+      ],
+      [
+        "Recette en DM",
+        "Tu veux les quantités pour deux?",
+        "Commente POULET et je t’envoie la recette complète."
+      ]
+    ],
+    "shots": [
+      "Bol de soupe sur la table, avec une main qui presse un citron.",
+      "Gros plan sur les haricots blancs et le poulet effiloché dans le bouillon.",
+      "Main qui coupe une carotte en dés sur une planche.",
+      "Fourchette qui pique un dé de carotte dans la casserole.",
+      "Haricots blancs dans une passoire.",
+      "Main qui ajoute le poulet effiloché au bouillon.",
+      "Poignée d’épinards au-dessus de la casserole.",
+      "Gros plan sur le quartier de citron pressé.",
+      "Même bol de soupe, avec le citron et une cuillère à droite."
+    ]
+  },
+  "soumissions-signaux": {
+    "title": "Les bons signaux d’un rappel de soumission",
+    "series": "IA pratique pour PME · Signaux positifs",
+    "image_pending": "soumissions-signaux.jpeg",
+    "preview_image": "soumissions.jpeg",
+    "accent": "#f7d784",
+    "caption": "Un bon rappel de soumission te dit qui relancer et s’arrête quand le client répond. Voici six signes que ton processus est prêt. Envoie ça à la personne qui suit vos soumissions.",
+    "slides": [
+      [
+        "Couverture",
+        "Tes relances sont-elles bien réglées?",
+        "6 bons signes à vérifier avant de les automatiser."
+      ],
+      [
+        "Deuxième accroche",
+        "Ton client a répondu? Le rappel s’arrête.",
+        "C’est un bon signe que ton suivi de soumissions est prêt. Voici les cinq autres."
+      ],
+      [
+        "Signal 1",
+        "La date d’envoi est facile à trouver.",
+        "Un seul tableau garde le nom du client, la soumission et la vraie date d’envoi."
+      ],
+      [
+        "Signal 2",
+        "Tu as choisi un délai précis.",
+        "Par exemple, déclenche un rappel après trois jours sans réponse. Ajuste le délai à ta clientèle."
+      ],
+      [
+        "Signal 3",
+        "Le statut change dès qu’on te répond.",
+        "Passe la soumission à « répondu » pour que le prochain rappel l’ignore."
+      ],
+      [
+        "Signal 4",
+        "Le rappel arrive chez toi d’abord.",
+        "Il te dit quelle soumission vérifier. Tu choisis ensuite quoi écrire au client."
+      ],
+      [
+        "Signal 5",
+        "Tu reçois un seul rappel par échéance.",
+        "Marque le rappel comme envoyé pour éviter de recevoir la même alerte chaque matin."
+      ],
+      [
+        "Signal 6",
+        "Tu l’as testé avec une fausse soumission.",
+        "Le rappel part quand la soumission est en attente. Il s’arrête quand tu la marques « répondu »."
+      ],
+      [
+        "À partager",
+        "Envoie ça à la personne qui suit vos soumissions.",
+        ""
+      ]
+    ],
+    "shots": [
+      "Vue du bureau, main qui coche une courte liste près du portable.",
+      "Gros plan d’une case cochée sur la feuille à côté du portable.",
+      "Main qui pointe une ligne d’un tableau de suivi sur papier.",
+      "Calendrier de bureau avec trois jours marqués, sans chiffres lisibles.",
+      "Main qui déplace la soumission vers une pile de dossiers traités.",
+      "Téléphone à côté d’une soumission, avec un écran flou.",
+      "Une seule case cochée au stylo, avec le même papier et cadrage.",
+      "Deux feuilles de test distinctes disposées côte à côte.",
+      "Vue large du même bureau avec le haut dégagé pour la phrase de clôture."
+    ]
+  }
+}

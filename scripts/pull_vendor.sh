@@ -11,6 +11,8 @@ repos=(
   "facebookresearch/tribev2"
   "rdroste/unisal"
   "social-media-skills/instagram-carousel-skill"
+  "AlGhozaliRamadhan/UnTikTok-Api"
+  "gitroomhq/postiz-app"
 )
 
 for repo in "${repos[@]}"; do

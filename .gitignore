@@ -40,3 +40,7 @@ venv/
 
 # Logs
 *.log
+
+# Local integrations and browser state
+/.codex/config.toml
+/gemini_profile/
