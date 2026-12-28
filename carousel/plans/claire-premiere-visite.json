@@ -1,0 +1,94 @@
+{
+  "slug": "claire-premiere-visite",
+  "title": "Toute seule au gym pour la première fois?",
+  "language": "fr-CA",
+  "format": "Six phrases pour une première visite",
+  "visual_style": "Photos pleine page, titres blancs et répliques en italique jaune pâle",
+  "author": "Claire",
+  "caption": "La phrase que je garderais dans mes notes? « Ça te dérange si on alterne? » 😅\n\nGarde ce post pour ta première visite au gym. Et toi, qu’est-ce que tu trouves le plus gênant à demander?\n\nClaire est un personnage fictif. Images générées par IA.",
+  "alternate_covers": [
+    "Le gym, ça te gêne? Garde ces 6 phrases.",
+    "6 phrases pour briser la glace au gym"
+  ],
+  "avatar": {
+    "image": "data/personas/claire/generated/CL-001-43ad1b3b2f62.jpg",
+    "box": [
+      0.32,
+      0.14,
+      0.61,
+      0.372
+    ]
+  },
+  "credits": "Portraits de Claire réalisés avec Gemini à partir de la référence fournie. Photos d’ambiance générées avec ImageGen pour les séries Première visite et Choisir son gym.",
+  "sheets": {
+    "visit": "data/carousels/claire-gym-pilots/assets/first-visit.png",
+    "gym": "data/carousels/claire-gym-pilots/assets/gym-green-flags.png"
+  },
+  "slides": [
+    {
+      "role": "cover",
+      "image": "data/personas/claire/generated/CL-003-4cb44feae3cc.jpg",
+      "headline": "Toute seule au gym",
+      "accent": "pour la première fois?",
+      "body": "6 phrases à garder dans tes notes.",
+      "position": "bottom",
+      "alt": "Claire prend une photo dans le miroir de sa chambre avant de partir au gym."
+    },
+    {
+      "role": "hook",
+      "image": "data/personas/claire/generated/CL-001-43ad1b3b2f62.jpg",
+      "headline": "Seule au gym? Voici\nquoi dire à l’accueil.",
+      "body": "« Allô! C’est ma première fois ici.\nTu peux me faire visiter? »",
+      "position": "bottom",
+      "alt": "Claire en tenue de sport devant les casiers du vestiaire."
+    },
+    {
+      "role": "body",
+      "image": "visit",
+      "tile": 2,
+      "headline": "Tu mets ton sac\noù, au juste?",
+      "body": "« Je peux prendre n’importe\nquel casier libre? »",
+      "alt": "Un sac de gym ouvert sur un banc avec une bouteille, une serviette et un cadenas."
+    },
+    {
+      "role": "body",
+      "image": "gym",
+      "tile": 4,
+      "headline": "Le banc est libre\nou pas?",
+      "body": "« Excuse-moi, tu te sers\nencore du banc? »",
+      "alt": "Un banc dans la section des poids libres, près des haltères."
+    },
+    {
+      "role": "body",
+      "image": "visit",
+      "tile": 5,
+      "headline": "Le siège veut\nrien savoir?",
+      "body": "« Tu peux me montrer\ncomment l’ajuster? »",
+      "alt": "Le levier de réglage jaune sous le siège d’une machine."
+    },
+    {
+      "role": "body",
+      "image": "gym",
+      "tile": 5,
+      "headline": "Ta machine\nest prise?",
+      "body": "« Ça te dérange si on alterne\nentre nos séries? »",
+      "alt": "Une machine à poulies devant un mur clair."
+    },
+    {
+      "role": "body",
+      "image": "visit",
+      "tile": 3,
+      "headline": "T’aimerais revenir\nquand c’est calme?",
+      "body": "« En semaine, c’est quand\nle meilleur moment pour\néviter la foule? »",
+      "alt": "Le comptoir d’accueil du gym en bois clair."
+    },
+    {
+      "role": "close",
+      "image": "visit",
+      "tile": 6,
+      "headline": "Une phrase suffit.",
+      "body": "Enregistre ce post avant ta\npremière visite au gym.",
+      "alt": "Un téléphone et un carnet posés côte à côte sur un banc de gym."
+    }
+  ]
+}

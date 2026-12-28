@@ -2,7 +2,28 @@
 
 **Decision.** Use the dedicated Chrome profile and the Gemini website. Keep the existing Data_pipeline research job working. Do not call Gemini's paid image API, switch providers, post to social accounts or start the entire catalogue.
 
-## Starting point
+## Standalone pilot results
+
+The single-shot runner in [scripts/gemini_shot.py](../scripts/gemini_shot.py) imports the adjacent Data_pipeline worker in its own process. It requires Python 3.11+, Pillow, the sibling worker dependencies, local references and a signed-in dedicated Chrome profile. Set `DATA_PIPELINE_DIR` for a different checkout. Stop the research worker before running. A shared service endpoint remains future work.
+
+- CL-001 used the changing-room reference. The attachment filename was absent in image mode, so preflight now checks the loaded thumbnail dimensions, single attachment, mode and exact prompt. The first download was recovered from the existing conversation through the image's More options menu.
+- CL-003 used the same primary in a fresh chat. Image creation, download and validation completed without intervention. Both JPEGs measured 1790 × 2240. The bedroom scene and black outfit differ clearly from the locker room shot. Both are pending creative review.
+- Two sends total. Both replays found the original files by digest and sent nothing. No carousel, caption, publishing or other persona was tested. The render step should fit each original to 1080 × 1350 with a minimal center crop and check headline placement at phone width.
+
+From the project root, substitute a single pilot ID for CL-001 when selecting another shot.
+
+```sh
+# Inspect cache or preview the job locally
+python3 scripts/gemini_shot.py CL-001
+# Allow at most one submission for a new job
+python3 scripts/gemini_shot.py CL-001 --live --max-submissions 1
+# Retrieve an already submitted job with a saved conversation, without sending
+python3 scripts/gemini_shot.py CL-001 --resume
+```
+
+The private ledger is in `data/gemini-web/jobs.sqlite3`. Each reviewed download records its relative path, digest, dimensions and crop flag. A pending job without a conversation locator requires manual reconciliation. Keep browser profiles outside version control, including in the sibling checkout. No image approval or batch processing is automatic.
+
+## Initial preflight
 
 A read-only check using the sibling worker confirmed sign-in, the composer and upload menu after manual Google login. It did not test the image tool, attach a file, submit a prompt or download a result. Sign-in can expire.
 

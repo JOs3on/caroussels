@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · {{author}}</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f6f6f5;color:#181818;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;justify-items:center;align-items:safe center;min-height:100svh;padding:16px 0}
+article {width:min(100vw,540px,max(335px,calc(80svh - 172px)));background:white;border-radius:16px;box-shadow:0 6px 32px #17160e0a,0 0 0 1px #1111}
+header,footer {display:flex;align-items:center;padding:12px 16px;gap:10px}
+header img {border-radius:50%;width:36px;height:36px}
+header {font-weight:650}
+main,footer {position:relative}
+#strip {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#strip::-webkit-scrollbar {display:none}
+#strip img {width:100%;height:auto;flex:none;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+output {position:absolute;right:12px;top:12px;background:#141414b8;font-size:12px;color:white;padding:4px 10px;border-radius:18px;pointer-events:none;font-variant-numeric:tabular-nums}
+button {font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0;display:grid;place-items:center}
+button:focus-visible {outline:3px solid #2471ec;outline-offset:1px}
+svg {width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.nav {position:absolute;top:50%;transform:translateY(-50%);border-radius:50%;height:42px;width:42px;background:white;box-shadow:0 1px 8px #0002}
+.nav:disabled {visibility:hidden}
+.nav:hover {background:#eee}
+#prev {left:-62px}
+#next {right:-62px}
+#dots {display:flex;position:absolute;left:50%;transform:translateX(-50%)}
+#dots button {width:16px;height:30px}
+#dots button:after {content:"";width:7px;height:7px;background:#d6d6d6;border-radius:50%}
+#dots [aria-current=true]:after {background:#277bea}
+#save {margin-left:auto}
+[aria-pressed=true] svg {fill:currentColor}
+#heart[aria-pressed=true] {color:#ed3551}
+#caption {padding:0 16px 16px;font-size:14px;white-space:pre-line}
+#more {display:inline;color:#757575}
+#more[hidden] {display:none}
+@media(max-width:690px) {
+ .nav {width:30px;height:30px;opacity:.84}
+ .nav svg {width:19px}
+ #prev {left:7px} #next {right:7px}
+}
+@media(max-width:540px) {body {background:white;padding:0}article {width:100vw;border-radius:0;box-shadow:none}}
+</style>
+<article aria-label="Publication de {{author}}">
+<header><img alt="" src="avatar.jpg">{{author}}</header>
+<main aria-roledescription="carrousel" aria-label="{{title}}">
+<div id="strip" tabindex="0">{{slides}}</div>
+<output aria-live="polite"></output>
+<button type="button" class="nav" id="prev" aria-label="Photo précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="nav" id="next" aria-label="Photo suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</main>
+<footer>
+<button id="heart" aria-label="J’aime" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 7 17 0 26 5 21 12Z"/></svg></button>
+<div id="dots"></div>
+<button id="save" aria-label="Enregistrer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button>
+</footer>
+<div id="caption"><b>{{author}}</b> <span>{{caption}}</span> <button id="more">plus</button></div>
+</article>
+<script>
+const $ = selector => document.querySelector(selector);
+const strip = $('#strip'), dots = $('#dots'), count = strip.children.length;
+const prev = $('#prev'), next = $('#next');
+let current = 0;
+const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+function go(i) {
+  const index = Math.max(0,Math.min(count-1,i));
+  strip.scrollTo({left:index*strip.clientWidth,behavior});
+}
+function update() {
+  current = Math.round(strip.scrollLeft/strip.clientWidth);
+  $('output').textContent = (current+1)+'/'+count;
+  prev.disabled = current===0;
+  next.disabled = current===count-1;
+  Array.from(dots.children).forEach((dot,i)=>dot.setAttribute('aria-current',i===current));
+}
+for (let i=0;i<count;i++) {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label','Photo '+(i+1));
+  b.onclick=()=>go(i);
+  dots.append(b);
+}
+prev.onclick=()=>go(current-1);
+next.onclick=()=>go(current+1);
+strip.addEventListener('scroll',update,{passive:true});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey) return;
+  const nav={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:count-1};
+  if(Object.hasOwn(nav,e.key)){e.preventDefault();go(nav[e.key]);}
+});
+for(const b of document.querySelectorAll('[aria-pressed]')){
+  b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+}
+const text=$('#caption span'), full=text.textContent;
+text.textContent=full.split('\n')[0];
+$('#more').hidden=full===text.textContent;
+$('#more').onclick=()=>{text.textContent=full;$('#more').hidden=true};
+history.scrollRestoration='manual';
+strip.scrollLeft=0;
+update();
+</script>
+</html>

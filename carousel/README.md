@@ -112,3 +112,17 @@ the demo keeps a compact credit line at the end of the caption.
 4. Put the first comment immediately after posting.
 5. Reply to comments manually (the account is new; no automation yet).
 6. Log the post time, format and first-hour saves/comments in a sheet.
+
+## Claire photo carousel
+
+Build the French eight-slide test from the project root. The two original Gemini downloads and the two private B-roll sheets must be present at the paths in the brief. The renderer reads those assets locally and never submits a generation request. Use Python with Pillow, Playwright and installed Chrome for the review test. The Mac version uses Georgia Italic and falls back to the bundled Poppins Medium on systems without that font.
+
+```sh
+python3 -m carousel.photo_deck carousel/plans/claire-premiere-visite.json
+python3 scripts/check_swipe_preview.py
+open -a "Google Chrome" data/carousels/claire-premiere-visite/index.html
+```
+
+The brief accepts a local file per slide or a sheet key with a one-based tile number in a 3 × 2 grid, read left to right. These pilot tiles are smaller than the final 1080 × 1350 export and are enlarged. For sharper photos use separate full-resolution backgrounds. Hard line breaks in the brief control the typography. Rebuild after editing the copy.
+
+The local ZIP contains the same eight JPEGs as the preview, its HTML and avatar, the brief, caption, credits and alternate text. Extract it before opening the preview. Swipe or use the arrows or dots. There is no autoplay, tracking or network activity. Heart and bookmark are local visual toggles only. The assets and finished posts remain outside Git.
